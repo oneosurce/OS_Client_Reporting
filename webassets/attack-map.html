@@ -107,7 +107,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);overflow:hidden;fon
     <div class="hstats">
       <div class="hstat"><div class="hstat-n" id="cnt-events">0</div><div class="hstat-l">Total Events</div></div>
       <div class="hstat"><div class="hstat-n" id="cnt-countries">0</div><div class="hstat-l">Countries</div></div>
-      <div class="hstat"><div class="hstat-n" id="cnt-clients">4</div><div class="hstat-l">Clients</div></div>
+      <div class="hstat"><div class="hstat-n" id="cnt-clients">5</div><div class="hstat-l">Clients</div></div>
     </div>
   </div>
   <div id="map-wrap">
@@ -130,7 +130,7 @@ const WORLD_MARKERS={
   "Miami, FL":{coords:[-80.19,25.77],color:"#ffaa00", bbox:[-84,23.5,-78,28]},
 };
 const METRO_MARKERS={
-  "Houston":     {coords:[-95.20,29.60],color:"#00aeef",region:"Texas", bbox:[-95.80,29.10,-94.60,30.15],label:"Houston Area"},
+  "Houston":     {coords:[-95.20,29.80],color:"#00aeef",region:"Texas", bbox:[-95.80,29.10,-94.60,30.50],label:"Houston Area"},
   "Dallas":      {coords:[-96.883,32.818],color:"#00d4ff",region:"Texas",bbox:[-97.5,32.3,-96.2,33.4],  label:"Dallas"},
   "San Antonio": {coords:[-98.263,29.557],color:"#0090cc",region:"Texas",bbox:[-99.2,29.0,-97.4,30.2],  label:"San Antonio"},
 };
@@ -140,11 +140,12 @@ const OFFICES={
   "OneSource":              {coords:[-95.098,29.572],color:"#7b5fe8",client:"OneSource",           metro:"Houston",    loc:"Clear Lake, TX",       ip:"96.68.111.11",                 labelRight:false},
   "FW Walton – Dallas":     {coords:[-96.883,32.818],color:"#00d4ff",client:"FW Walton",          metro:"Dallas",     loc:"Dallas, TX",           ip:"98.6.93.146",                  labelRight:true},
   "FW Walton – San Antonio":{coords:[-98.263,29.557],color:"#0090cc",client:"FW Walton",          metro:"San Antonio",loc:"Schertz, TX",          ip:"97.77.5.182",                  labelRight:false},
+  "Sophia Oilfield Supply Services":{coords:[-95.420,30.396],color:"#ff4fa3",client:"Sophia Oilfield Supply Services",metro:"Houston",loc:"Conroe, TX",ip:"207.70.169.2",labelRight:true},
   "Ocean Marine Services":  {coords:[-80.19,25.77],  color:"#ffaa00",client:"Ocean Marine Services",metro:"Miami",  loc:"Miami, FL",            ip:"—",                            labelRight:true},
 };
-const CLIENT_REGION={"Cobalt Engineering":"Texas","FW Walton":"Texas","OneSource":"Texas","Ocean Marine Services":"Miami, FL"};
-const CLIENT_METROS={"Cobalt Engineering":["Houston"],"FW Walton":["Houston","Dallas","San Antonio"],"OneSource":["Houston"],"Ocean Marine Services":["Miami"]};
-const METRO_OFFICES={Houston:["Cobalt Engineering","FW Walton – Houston","OneSource"],Dallas:["FW Walton – Dallas"],"San Antonio":["FW Walton – San Antonio"],Miami:["Ocean Marine Services"]};
+const CLIENT_REGION={"Cobalt Engineering":"Texas","FW Walton":"Texas","OneSource":"Texas","Ocean Marine Services":"Miami, FL","Sophia Oilfield Supply Services":"Texas"};
+const CLIENT_METROS={"Cobalt Engineering":["Houston"],"FW Walton":["Houston","Dallas","San Antonio"],"OneSource":["Houston"],"Ocean Marine Services":["Miami"],"Sophia Oilfield Supply Services":["Houston"]};
+const METRO_OFFICES={Houston:["Cobalt Engineering","FW Walton – Houston","OneSource","Sophia Oilfield Supply Services"],Dallas:["FW Walton – Dallas"],"San Antonio":["FW Walton – San Antonio"],Miami:["Ocean Marine Services"]};
 
 const ATTACKS=[
   {src:"US",client:"Cobalt Engineering",type:"Failed Sign-in",count:558},
@@ -217,14 +218,25 @@ const ATTACKS=[
   {src:"PE",client:"FW Walton",type:"Account Locked",count:1},
   {src:"PT",client:"FW Walton",type:"Account Locked",count:1},
   {src:"UA",client:"FW Walton",type:"Account Locked",count:1},
+  {src:"US",client:"Sophia Oilfield Supply Services",type:"Failed Sign-in",count:24},
+  {src:"US",client:"Sophia Oilfield Supply Services",type:"Invalid Credentials",count:5},
+  {src:"NO",client:"Sophia Oilfield Supply Services",type:"Failed Sign-in",count:5},
+  {src:"CA",client:"Sophia Oilfield Supply Services",type:"Failed Sign-in",count:4},
+  {src:"GB",client:"Sophia Oilfield Supply Services",type:"Failed Sign-in",count:4},
+  {src:"BH",client:"Sophia Oilfield Supply Services",type:"Invalid Credentials",count:2},
+  {src:"ID",client:"Sophia Oilfield Supply Services",type:"Invalid Credentials",count:1},
+  {src:"BR",client:"Sophia Oilfield Supply Services",type:"Failed Sign-in",count:1},
+  {src:"SA",client:"Sophia Oilfield Supply Services",type:"Failed Sign-in",count:1},
+  {src:"BH",client:"Sophia Oilfield Supply Services",type:"Failed Sign-in",count:1},
+  {src:"MX",client:"Sophia Oilfield Supply Services",type:"Invalid Credentials",count:1},
 ];
 
 const CLIENT_STATS={};
 ATTACKS.forEach(a=>{if(!CLIENT_STATS[a.client])CLIENT_STATS[a.client]={total:0,types:{}};CLIENT_STATS[a.client].total+=a.count;CLIENT_STATS[a.client].types[a.type]=(CLIENT_STATS[a.client].types[a.type]||0)+a.count});
 
-const CENTROIDS={US:[-98.5,39.5],PH:[121.8,12.9],VE:[-66.6,8.0],IN:[78.7,22.0],CA:[-96.8,56.0],RU:[105.0,61.0],GB:[-2.0,54.0],CN:[104.0,35.6],AE:[54.0,24.0],KR:[127.8,36.5],IE:[-8.2,53.4],TW:[121.0,23.7],LU:[6.1,49.8],MA:[-7.1,31.8],CO:[-74.3,4.6],BR:[-51.9,-14.2],DE:[10.4,51.2],SG:[103.8,1.4],SE:[18.6,60.1],NL:[5.3,52.1],TT:[-61.2,10.7],GD:[-61.7,12.1],CH:[8.2,46.8],ZA:[25.1,-29.0],CZ:[15.5,49.8],IT:[12.6,42.5],VN:[108.3,14.1],NZ:[174.9,-40.9],TH:[101.0,15.9],AG:[-61.8,17.1],IQ:[44.4,33.2],KN:[-62.7,17.3],AU:[133.8,-25.7],PE:[-76.0,-9.2],PT:[-8.2,39.4],UA:[31.2,49.0]};
+const CENTROIDS={US:[-98.5,39.5],NO:[8.5,61.0],BH:[50.55,26.07],ID:[113.9,-0.8],SA:[45.1,24.0],MX:[-102.5,23.6],PH:[121.8,12.9],VE:[-66.6,8.0],IN:[78.7,22.0],CA:[-96.8,56.0],RU:[105.0,61.0],GB:[-2.0,54.0],CN:[104.0,35.6],AE:[54.0,24.0],KR:[127.8,36.5],IE:[-8.2,53.4],TW:[121.0,23.7],LU:[6.1,49.8],MA:[-7.1,31.8],CO:[-74.3,4.6],BR:[-51.9,-14.2],DE:[10.4,51.2],SG:[103.8,1.4],SE:[18.6,60.1],NL:[5.3,52.1],TT:[-61.2,10.7],GD:[-61.7,12.1],CH:[8.2,46.8],ZA:[25.1,-29.0],CZ:[15.5,49.8],IT:[12.6,42.5],VN:[108.3,14.1],NZ:[174.9,-40.9],TH:[101.0,15.9],AG:[-61.8,17.1],IQ:[44.4,33.2],KN:[-62.7,17.3],AU:[133.8,-25.7],PE:[-76.0,-9.2],PT:[-8.2,39.4],UA:[31.2,49.0]};
 const TYPE_COLOR={"Failed Sign-in":"#00aeef","Brute Force":"#ff3040","Invalid Credentials":"#ffaa00","Account Locked":"#ff6600","MFA Rejected":"#dd44ff","MFA Method Removed":"#aa44ff"};
-const CNAME={US:"United States",PH:"Philippines",VE:"Venezuela",IN:"India",CA:"Canada",RU:"Russia",GB:"United Kingdom",CN:"China",AE:"UAE",KR:"South Korea",IE:"Ireland",TW:"Taiwan",LU:"Luxembourg",MA:"Morocco",CO:"Colombia",BR:"Brazil",DE:"Germany",SG:"Singapore",SE:"Sweden",NL:"Netherlands",TT:"Trinidad",GD:"Grenada",CH:"Switzerland",ZA:"South Africa",CZ:"Czech Rep.",IT:"Italy",VN:"Vietnam",NZ:"New Zealand",TH:"Thailand",AG:"Antigua",IQ:"Iraq",KN:"St Kitts",AU:"Australia",PE:"Peru",PT:"Portugal",UA:"Ukraine"};
+const CNAME={NO:"Norway",BH:"Bahrain",ID:"Indonesia",SA:"Saudi Arabia",MX:"Mexico",US:"United States",PH:"Philippines",VE:"Venezuela",IN:"India",CA:"Canada",RU:"Russia",GB:"United Kingdom",CN:"China",AE:"UAE",KR:"South Korea",IE:"Ireland",TW:"Taiwan",LU:"Luxembourg",MA:"Morocco",CO:"Colombia",BR:"Brazil",DE:"Germany",SG:"Singapore",SE:"Sweden",NL:"Netherlands",TT:"Trinidad",GD:"Grenada",CH:"Switzerland",ZA:"South Africa",CZ:"Czech Rep.",IT:"Italy",VN:"Vietnam",NZ:"New Zealand",TH:"Thailand",AG:"Antigua",IQ:"Iraq",KN:"St Kitts",AU:"Australia",PE:"Peru",PT:"Portugal",UA:"Ukraine"};
 
 let queue=[];ATTACKS.forEach(a=>{const r=Math.max(1,Math.ceil(a.count/10));for(let i=0;i<r;i++)queue.push(a)});
 for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
