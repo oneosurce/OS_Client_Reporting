@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-08-01/subscriptionDeploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Azure Lighthouse delegation 'oneSource MSP — Managed Services' (same as FW Walton, captured 2026-11-21 from FWW-INFRA). Grants named OneSource engineers Contributor, Microsoft Sentinel Contributor and Monitoring Reader on a customer subscription so they can work Sentinel incidents and logs from the OneSource tenant. Deploy once per customer subscription, in the CUSTOMER tenant, by an identity with Owner on that subscription. Additive: does not touch existing delegations."
+  },
+  "parameters": {
+    "mspOfferName": {
+      "type": "string",
+      "defaultValue": "oneSource MSP — Managed Services"
+    },
+    "mspOfferDescription": {
+      "type": "string",
+      "defaultValue": "Grants oneSource MSP delegated access to manage Azure infrastructure, monitor resources, and respond to security incidents via Microsoft Sentinel."
+    },
+    "managedByTenantId": {
+      "type": "string",
+      "defaultValue": "4b5e91ed-2885-49b3-9d58-a87089c51417",
+      "metadata": { "description": "OneSource (managing) tenant id." }
+    },
+    "authorizations": {
+      "type": "array",
+      "defaultValue": [
+        { "principalId": "d784997d-3805-48ca-a191-293aade68c03", "principalIdDisplayName": "Antonio Rodriguez", "roleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c" },
+        { "principalId": "d784997d-3805-48ca-a191-293aade68c03", "principalIdDisplayName": "Antonio Rodriguez", "roleDefinitionId": "ab8e14d6-4a74-4a29-9ba8-549422addade" },
+        { "principalId": "d784997d-3805-48ca-a191-293aade68c03", "principalIdDisplayName": "Antonio Rodriguez", "roleDefinitionId": "43d0d8ad-25c7-4714-9337-8ba259a9fe05" },
+        { "principalId": "45bacdf2-40cf-43fc-924e-d9b6356df63a", "principalIdDisplayName": "Alexander Eekhout", "roleDefinitionId": "b24988ac-6180-42a0-ab88-20f7382dd24c" },
+        { "principalId": "45bacdf2-40cf-43fc-924e-d9b6356df63a", "principalIdDisplayName": "Alexander Eekhout", "roleDefinitionId": "ab8e14d6-4a74-4a29-9ba8-549422addade" },
+        { "principalId": "45bacdf2-40cf-43fc-924e-d9b6356df63a", "principalIdDisplayName": "Alexander Eekhout", "roleDefinitionId": "43d0d8ad-25c7-4714-9337-8ba259a9fe05" }
+      ],
+      "metadata": { "description": "Roles: b24988ac = Contributor, ab8e14d6 = Microsoft Sentinel Contributor, 43d0d8ad = Monitoring Reader. Principals are OneSource-tenant users." }
+    }
+  },
+  "variables": {
+    "mspRegistrationName": "[guid(parameters('mspOfferName'))]",
+    "mspAssignmentName": "[guid(parameters('mspOfferName'), subscription().subscriptionId)]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.ManagedServices/registrationDefinitions",
+      "apiVersion": "2022-10-01",
+      "name": "[variables('mspRegistrationName')]",
+      "properties": {
+        "registrationDefinitionName": "[parameters('mspOfferName')]",
+        "description": "[parameters('mspOfferDescription')]",
+        "managedByTenantId": "[parameters('managedByTenantId')]",
+        "authorizations": "[parameters('authorizations')]"
+      }
+    },
+    {
+      "type": "Microsoft.ManagedServices/registrationAssignments",
+      "apiVersion": "2022-10-01",
+      "name": "[variables('mspAssignmentName')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ManagedServices/registrationDefinitions', variables('mspRegistrationName'))]"
+      ],
+      "properties": {
+        "registrationDefinitionId": "[resourceId('Microsoft.ManagedServices/registrationDefinitions', variables('mspRegistrationName'))]"
+      }
+    }
+  ],
+  "outputs": {
+    "mspOfferName": { "type": "string", "value": "[concat('Managed by ', parameters('mspOfferName'))]" }
+  }
+}

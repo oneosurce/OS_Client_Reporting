@@ -78,6 +78,11 @@ table TenantRegistry
 							ClientName          = "Cobalt Engineering",
 							WorkspaceId         = "9288c7c8-1411-44e2-952c-95879bfe2381",
 							WorkspaceResourceId = "/subscriptions/8a271820-b2db-48c8-8df3-2b16aa3df93b/resourceGroups/sentinel/providers/Microsoft.OperationalInsights/workspaces/Cobalt-Sentinel",
+							IsManagingWorkspace = false ],
+						[   WorkspaceName       = "SOSS-Sentinel",
+							ClientName          = "Sophia Oilfield Supply Services",
+							WorkspaceId         = "4f76565d-2a56-49a9-b7e1-697a1a1839e1",
+							WorkspaceResourceId = "/subscriptions/3b425d66-b72a-47ba-9c7c-dde4d511e860/resourceGroups/sentinel/providers/Microsoft.OperationalInsights/workspaces/SOSS-Sentinel",
 							IsManagingWorkspace = false ]
 					},
 					Source = Table.FromRecords(Rows, type table [
