@@ -14,7 +14,7 @@ Semantic model: 16 tables, all sourced from Microsoft Sentinel / Log Analytics v
 
 Separately, the **Live Geo Threat Map** is a standalone Azure-hosted web page (not a Power BI page) — see the [Live Geo Threat Map](#live-geo-threat-map) section below.
 
-Current tenants: **OneSource** (central/managing), **FW Walton**, **Ocean Marine Services**, **Cobalt Engineering**, **Sophia Oilfield Supply Services** (added 2026-12-18; Entra ID P1 only, so no RiskyUsers/UEBA data).
+Current tenants: **OneSource** (central/managing), **FW Walton**, **Ocean Marine Services**, **Cobalt Engineering**, **Sophia Oilfield Supply Services** (added 2026-12-18; Entra ID P1 only, so no RiskyUsers/UEBA data), **Bay Oil Co.** (added 2026-12-19; P1 only. Subscription has a deny-by-default Azure Policy: create a temporary exemption on RG `sentinel`, then remove it).
 
 ---
 

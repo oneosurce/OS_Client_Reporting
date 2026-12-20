@@ -83,6 +83,11 @@ table TenantRegistry
 							ClientName          = "Sophia Oilfield Supply Services",
 							WorkspaceId         = "4f76565d-2a56-49a9-b7e1-697a1a1839e1",
 							WorkspaceResourceId = "/subscriptions/3b425d66-b72a-47ba-9c7c-dde4d511e860/resourceGroups/sentinel/providers/Microsoft.OperationalInsights/workspaces/SOSS-Sentinel",
+							IsManagingWorkspace = false ],
+						[   WorkspaceName       = "BayOil-Sentinel",
+							ClientName          = "Bay Oil Co.",
+							WorkspaceId         = "f9a791d7-3546-4129-912e-3c9b80b87fca",
+							WorkspaceResourceId = "/subscriptions/1f30410d-b02a-472d-adc8-d1e2b4021993/resourceGroups/sentinel/providers/Microsoft.OperationalInsights/workspaces/BayOil-Sentinel",
 							IsManagingWorkspace = false ]
 					},
 					Source = Table.FromRecords(Rows, type table [
